@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NECTA PACKING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:      #E8192C;
+  --yellow:   #F5A623;
+  --navy:     #1A1F36;
+  --bg:       #F7F8FC;
+  --white:    #FFFFFF;
+  --border:   #E4E7EF;
+  --border2:  #D0D5E8;
+  --text:     #1A1F36;
+  --muted:    #8892AA;
+  --muted2:   #B0BAD0;
+  --success:  #16A34A;
+  --success-bg:#DCFCE7;
+  --success-border:#BBF7D0;
+  --warn:     #D97706;
+  --warn-bg:  #FEF3C7;
+  --blue:     #2563EB;
+  --blue-bg:  #EFF6FF;
+  --shopee:   #EE4D2D;
+  --lazada:   #0F146B;
+  --accent:   #6366F1;
+  --sidebar:  280px;
+  --header:   64px;
+  --font:     'Sarabun', 'Inter', sans-serif;
+  --radius:   10px;
+  --radius-sm:6px;
+  --shadow:   0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:0 4px 12px rgba(0,0,0,.10);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════ */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--header);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 28px;
+  gap: 0;
+  box-shadow: var(--shadow);
+}
+.logo {
+  display: flex; flex-direction: column; line-height: 1;
+  margin-right: 48px; flex-shrink: 0;
+}
+.logo-necta { font-size: 22px; font-weight: 800; color: var(--red); letter-spacing: -.5px; }
+.logo-packing { font-size: 12px; font-weight: 700; color: var(--yellow); letter-spacing: 1.5px; text-transform: uppercase; }
+
+.nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+.nav-item {
+  padding: 8px 20px;
+  font-size: 15px; font-weight: 500;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all .15s;
+  border: none; background: none; font-family: var(--font);
+}
+.nav-item:hover { color: var(--text); background: var(--bg); }
+.nav-item.active { color: var(--red); font-weight: 600; background: #FFF0F1; }
+
+.header-right {
+  display: flex; align-items: center; gap: 16px; margin-left: auto;
+}
+.station-select {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-family: var(--font); font-size: 13px; font-weight: 600;
+  color: var(--text); cursor: pointer; outline: none;
+}
+.datetime-box { text-align: right; }
+.datetime-date { font-size: 11px; color: var(--muted); }
+.datetime-time { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+
+/* ═══════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════ */
+.app { display: flex; height: 100vh; padding-top: var(--header); }
+
+/* ═══════════════════════════════════════════════
+   PAGE VISIBILITY
+═══════════════════════════════════════════════ */
+.page { display: none; width: 100%; }
+.page.active { display: flex; }
+
+/* ═══════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════ */
+.sidebar {
+  width: var(--sidebar); flex-shrink: 0;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+.sidebar-header { padding: 16px 14px 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.sidebar-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; }
+
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 8px 10px;
+}
+.search-box input { flex: 1; border: none; background: none; outline: none; font-family: var(--font); font-size: 13px; color: var(--text); }
+.search-box input::placeholder { color: var(--muted2); }
+.search-icon { color: var(--muted); font-size: 14px; }
+
+.filter-tabs { display: flex; gap: 4px; padding: 10px 14px 6px; flex-wrap: wrap; flex-shrink: 0; }
+.ftab {
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border2); background: none; color: var(--muted);
+  cursor: pointer; font-family: var(--font); transition: all .12s;
+}
+.ftab:hover { color: var(--text); border-color: var(--muted); }
+.ftab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+.order-list { flex: 1; overflow-y: auto; padding: 8px; }
+.order-list::-webkit-scrollbar { width: 4px; }
+.order-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.order-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 13px;
+  margin-bottom: 5px; cursor: pointer; transition: all .12s;
+}
+.order-card:hover { border-color: var(--red); box-shadow: 0 0 0 3px rgba(232,25,44,.06); }
+.order-card.active { border-color: var(--red); background: #FFF8F8; box-shadow: 0 0 0 3px rgba(232,25,44,.08); }
+.order-card.done { opacity: .55; }
+
+.oc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.oc-id { font-size: 13px; font-weight: 700; color: var(--blue); font-family: 'Inter', sans-serif; }
+.oc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); flex-shrink: 0; }
+.oc-dot.done { background: var(--success); }
+.oc-dot.packing { background: var(--accent); animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.oc-customer { font-size: 13px; color: var(--text); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oc-meta { display: flex; gap: 7px; align-items: center; }
+
+.carrier-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; letter-spacing: .2px; }
+.ct-instant { background: #EFF6FF; color: #2563EB; }
+.ct-shp { background: #F3E8FF; color: #7C3AED; }
+.ct-walkin { background: #DCFCE7; color: #16A34A; }
+.oc-count { font-size: 11px; color: var(--muted); }
+
+/* ═══════════════════════════════════════════════
+   MAIN PANEL (หน้าออเดอร์)
+═══════════════════════════════════════════════ */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+
+.empty-state {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; color: var(--muted);
+}
+.empty-icon { font-size: 52px; opacity: .25; }
+.empty-text { font-size: 15px; }
+
+.order-detail { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Detail Header */
+.detail-header {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 16px 24px; flex-shrink: 0;
+  box-shadow: var(--shadow);
+}
+.dh-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.dh-left {}
+.dh-id { font-size: 22px; font-weight: 800; color: var(--blue); font-family: 'Inter', sans-serif; letter-spacing: -.3px; }
+.dh-customer { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.dh-right { display: flex; gap: 8px; align-items: center; }
+
+.progress-wrap { margin-top: 4px; }
+.progress-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.progress-label-text { font-size: 13px; color: var(--muted); font-weight: 500; }
+.progress-count { font-size: 14px; font-weight: 700; color: var(--text); }
+.progress-bar-bg { background: var(--bg); border-radius: 999px; height: 7px; overflow: hidden; border: 1px solid var(--border); }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--yellow)); border-radius: 999px; transition: width .3s ease; }
+
+/* Scan Area */
+.scan-area {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 12px 24px; flex-shrink: 0;
+}
+.scan-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 8px; }
+.scan-row { display: flex; gap: 8px; }
+.scan-input {
+  flex: 1; background: var(--bg); border: 2px solid var(--accent);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  font-family: var(--font); font-size: 14px; color: var(--text); outline: none;
+  transition: border-color .15s;
+}
+.scan-input:focus { border-color: var(--red); }
+.scan-input::placeholder { color: var(--muted2); font-size: 13px; }
+.scan-btn {
+  background: var(--red); color: #fff; border: none;
+  border-radius: var(--radius-sm); padding: 10px 20px;
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background .12s; white-space: nowrap;
+}
+.scan-btn:hover { background: #c4111f; }
+
+/* Item list */
+.item-list { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.item-list::-webkit-scrollbar { width: 4px; }
+.item-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.section-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; }
+
+.complete-banner {
+  background: var(--success-bg); border: 1px solid var(--success-border);
+  border-radius: var(--radius-sm); padding: 12px 16px;
+  font-size: 14px; font-weight: 600; color: var(--success);
+  text-align: center; margin-bottom: 12px;
+}
+
+.item-row {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 13px 16px;
+  margin-bottom: 7px; transition: all .15s;
+  box-shadow: var(--shadow);
+}
+.item-row.checked { border-color: var(--success-border); background: var(--success-bg); }
+.item-row.error-flash { border-color: #EF4444; animation: shake .3s ease; }
+@keyframes shake { 0%{transform:translateX(-4px)} 25%{transform:translateX(4px)} 75%{transform:translateX(-2px)} 100%{transform:translateX(0)} }
+
+.item-check {
+  width: 22px; height: 22px; border-radius: 6px;
+  border: 2px solid var(--border2); background: var(--white);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .12s;
+}
+.item-check.checked { background: var(--success); border-color: var(--success); }
+.item-check.checked::after { content: "✓"; color: #fff; font-size: 13px; font-weight: 800; }
+
+.item-info { flex: 1; }
+.item-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.item-sku { font-size: 11px; color: var(--muted); font-family: 'Inter', monospace; margin-top: 2px; }
+.item-qty-wrap { text-align: right; }
+.item-qty { font-size: 20px; font-weight: 800; color: var(--text); font-family: 'Inter', sans-serif; line-height: 1; }
+.item-qty.checked { color: var(--success); }
+.item-unit { font-size: 11px; color: var(--muted); }
+
+/* Footer */
+.detail-footer {
+  background: var(--white); border-top: 1px solid var(--border);
+  padding: 14px 24px; display: flex; gap: 10px; flex-shrink: 0;
+}
+.btn {
+  padding: 11px 22px; border-radius: var(--radius-sm);
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  border: none; cursor: pointer; transition: all .12s;
+}
+.btn-primary { background: var(--red); color: #fff; flex: 1; font-size: 15px; }
+.btn-primary:hover:not(:disabled) { background: #c4111f; }
+.btn-primary:disabled { background: var(--border2); color: var(--muted); cursor: not-allowed; }
+.btn-success { background: var(--success); color: #fff; flex: 1; font-size: 15px; }
+.btn-success:hover { background: #15803d; }
+.btn-ghost {
+  background: var(--bg); border: 1px solid var(--border2);
+  color: var(--muted); font-size: 13px;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+/* ═══════════════════════════════════════════════
+   PAGE: สินค้า
+═══════════════════════════════════════════════ */
+.product-page { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+
+.product-tabs-bar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 0 24px; display: flex; align-items: center; gap: 2px;
+  flex-shrink: 0; box-shadow: var(--shadow);
+}
+.ptab {
+  display: flex; align-items: center; gap: 7px;
+  padding: 14px 18px; font-size: 14px; font-weight: 500;
+  color: var(--muted); border-bottom: 2px solid transparent;
+  cursor: pointer; transition: all .12s; white-space: nowrap;
+  background: none; border-left: none; border-right: none; border-top: none;
+  font-family: var(--font);
+}
+.ptab:hover { color: var(--text); }
+.ptab.active { color: var(--red); border-bottom-color: var(--red); font-weight: 600; }
+.ptab-icon { font-size: 16px; }
+.ptab-shopee .ptab-icon { color: var(--shopee); }
+.ptab-lazada .ptab-icon { color: #1677FF; }
+
+.product-toolbar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 12px 24px; display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.product-count { font-size: 14px; font-weight: 600; color: var(--text); flex-shrink: 0; }
+.toolbar-select {
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 7px 10px;
+  font-family: var(--font); font-size: 13px; color: var(--text); outline: none; cursor: pointer;
+}
+.spacer { flex: 1; }
+.sort-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+/* Product Table */
+.product-table-wrap { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.product-table-wrap::-webkit-scrollbar { width: 4px; }
+.product-table-wrap::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.product-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.product-table thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+.product-table th {
+  padding: 11px 16px; text-align: left;
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .6px; white-space: nowrap;
+}
+.product-table th:first-child { width: 40px; }
+.product-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.product-table tbody tr:last-child td { border-bottom: none; }
+.product-table tbody tr:hover { background: var(--bg); }
+
+.product-img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.product-name-cell .pname { font-size: 14px; font-weight: 600; color: var(--text); }
+.product-name-cell .psku  { font-size: 11px; color: var(--muted); font-family: 'Inter', monospace; margin-top: 2px; }
+.num-cell { font-size: 15px; font-weight: 700; color: var(--text); font-family: 'Inter', sans-serif; }
+.col-highlight { color: var(--red) !important; }
+.action-cell { display: flex; gap: 6px; align-items: center; }
+.btn-search-icon {
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--red); background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--red); font-size: 15px; transition: all .12s;
+}
+.btn-search-icon:hover { background: var(--red); color: #fff; }
+.btn-order {
+  padding: 6px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--blue); background: var(--blue-bg);
+  color: var(--blue); font-family: var(--font); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .12s; white-space: nowrap;
+}
+.btn-order:hover { background: var(--blue); color: #fff; }
+
+/* checkbox */
+.cb { width: 16px; height: 16px; accent-color: var(--red); cursor: pointer; }
+
+/* ═══════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════ */
+.toast-wrap { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 999; pointer-events: none; }
+.toast {
+  padding: 11px 18px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; max-width: 300px;
+  animation: toastIn .2s ease; box-shadow: var(--shadow-md);
+  pointer-events: auto;
+}
+.toast-success { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); }
+.toast-error   { background: #FEE2E2; border: 1px solid #FECACA; color: #DC2626; }
+.toast-info    { background: var(--blue-bg); border: 1px solid #BFDBFE; color: var(--blue); }
+@keyframes toastIn { from{transform:translateX(20px);opacity:0} to{transform:translateX(0);opacity:1} }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-necta">NECTA</span>
+    <span class="logo-packing">PACKING</span>
+  </div>
+  <nav class="nav">
+    <button class="nav-item active" onclick="showPage('orders',this)">ออเดอร์</button>
+    <button class="nav-item" onclick="showPage('products',this)">สินค้า</button>
+    <button class="nav-item" onclick="showPage('report',this)">รายงาน</button>
+  </nav>
+  <div class="header-right">
+    <select class="station-select" id="stationSelect">
+      <option>Station No.1</option>
+      <option>Station No.2</option>
+      <option>Station No.3</option>
+      <option>Station No.4</option>
+    </select>
+    <div class="datetime-box">
+      <div class="datetime-date" id="dtDate">--/--/----</div>
+      <div class="datetime-time" id="dtTime">--:--:--</div>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+
+<!-- ══════════════════════════════════════════
+     PAGE: ออเดอร์
+══════════════════════════════════════════ -->
+<div class="page active" id="page-orders">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">รายการออเดอร์</div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ค้นหา Order ID / ชื่อลูกค้า..." oninput="filterOrders()">
+      </div>
+    </div>
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="setFilter('all',this)">ทั้งหมด</button>
+      <button class="ftab" onclick="setFilter('pending',this)">รอแพ็ค</button>
+      <button class="ftab" onclick="setFilter('packing',this)">กำลังแพ็ค</button>
+      <button class="ftab" onclick="setFilter('done',this)">เสร็จแล้ว</button>
+    </div>
+    <div class="order-list" id="orderList"></div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📦</div>
+      <div class="empty-text">เลือกออเดอร์ หรือยิง Barcode พัสดุเพื่อเริ่ม</div>
+    </div>
+    <div class="order-detail" id="orderDetail" style="display:none">
+      <div class="detail-header">
+        <div class="dh-top">
+          <div class="dh-left">
+            <div class="dh-id" id="dhId"></div>
+            <div class="dh-customer" id="dhCustomer"></div>
+          </div>
+          <div class="dh-right" id="dhCarrier"></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label-row">
+            <span class="progress-label-text" id="progressLabel">เช็คสินค้า</span>
+            <span class="progress-count" id="progressCount">0 / 0 ชิ้น</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="scan-area">
+        <div class="scan-label">🔫 ยิง BARCODE พัสดุ → เปิดออเดอร์ &nbsp;|&nbsp; ยิง SKU สินค้า → เช็คลิสต์</div>
+        <div class="scan-row">
+          <input class="scan-input" id="scanInput" type="text"
+            placeholder="ยิง Barcode พัสดุเพื่อเปิดออเดอร์ / ยิง SKU สินค้าเพื่อเช็ค..."
+            autocomplete="off" onkeydown="if(event.key==='Enter')scanItem()">
+          <button class="scan-btn" onclick="scanItem()">✓ ยืนยัน</button>
+        </div>
+      </div>
+      <div class="item-list" id="itemList"></div>
+      <div class="detail-footer" id="detailFooter"></div>
+    </div>
+  </main>
+
+</div><!-- /page-orders -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: สินค้า
+══════════════════════════════════════════ -->
+<div class="page" id="page-products">
+  <div class="product-page">
+    <div class="product-tabs-bar">
+      <button class="ptab active" onclick="setPTab('all',this)">
+        <span class="ptab-icon">🛍️</span> สินค้าทั่วไป
+      </button>
+      <button class="ptab" onclick="setPTab('set',this)">
+        <span class="ptab-icon">📦</span> สินค้าจัดเซ็ต
+      </button>
+      <button class="ptab ptab-shopee" onclick="setPTab('shopee',this)">
+        <span class="ptab-icon">🟠</span> สินค้า Shopee
+      </button>
+      <button class="ptab ptab-lazada" onclick="setPTab('lazada',this)">
+        <span class="ptab-icon">🔵</span> สินค้า Lazada
+      </button>
+    </div>
+    <div class="product-toolbar">
+      <span class="product-count">รายการสินค้า (<span id="productCount">7</span>)</span>
+      <select class="toolbar-select">
+        <option>แสดงทั้งหมด</option>
+        <option>สต็อกต่ำ</option>
+        <option>หมดสต็อก</option>
+      </select>
+      <div class="spacer"></div>
+      <span class="sort-label">Sort by:</span>
+      <select class="toolbar-select">
+        <option>เรียงตามวันที่สร้าง</option>
+        <option>เรียงตามชื่อ</option>
+        <option>เรียงตามสต็อก</option>
+      </select>
+    </div>
+    <div class="product-table-wrap">
+      <table class="product-table" id="productTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" class="cb"></th>
+            <th></th>
+            <th>รหัสสินค้า</th>
+            <th>ชื่อสินค้า</th>
+            <th>ราคา</th>
+            <th>สต็อก</th>
+            <th>จอง</th>
+            <th>พรีออเดอร์</th>
+            <th>คงเหลือ</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="productTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div><!-- /page-products -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: รายงาน (placeholder)
+══════════════════════════════════════════ -->
+<div class="page" id="page-report">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);">
+    <div style="font-size:48px;opacity:.2">📊</div>
+    <div style="font-size:15px">หน้ารายงาน — กำลังพัฒนา</div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- Toast -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+// ════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════
+const BARCODE_MAP = {
+  "BS11U33657280":"OB-001","BS11U33664526":"OB-002","BS11U33663371":"OB-003",
+  "BS11U33665039":"OB-004","BS11U33664097":"OB-005","BS11U33663929":"OB-006",
+  "BS11U33662550":"OB-007","BS11U33664228":"OB-008","BS11U33658696":"OB-009",
+  "BS11U33664052":"OB-010",
+};
+
+const ORDERS = [
+  { id:"OB-001", barcode:"BS11U33657280", customer:"ลูกค้า A", carrier:"Instant", status:"pending",
+    items:[{sku:"ASTA-001",name:"Asta",qty:2,checked:0},{sku:"DAY-001",name:"Day",qty:1,checked:0},{sku:"SOS-001",name:"SOS",qty:1,checked:0}] },
+  { id:"OB-002", barcode:"BS11U33664526", customer:"ลูกค้า B", carrier:"SHP Food", status:"pending",
+    items:[{sku:"ACNE-001",name:"Acne Clear",qty:3,checked:0},{sku:"POST-001",name:"Post Acne",qty:2,checked:0}] },
+  { id:"OB-003", barcode:"BS11U33663371", customer:"ลูกค้า C", carrier:"Instant", status:"pending",
+    items:[{sku:"FEMI-001",name:"FemiProbiotics",qty:1,checked:0},{sku:"PEP-001",name:"Peptide",qty:2,checked:0},{sku:"ASTA-001",name:"Asta",qty:1,checked:0}] },
+  { id:"OB-004", barcode:"BS11U33665039", customer:"ลูกค้า D", carrier:"Walk-in", status:"pending",
+    items:[{sku:"DAY-001",name:"Day",qty:2,checked:0},{sku:"SOS-001",name:"SOS",qty:1,checked:0},{sku:"ACNE-001",name:"Acne Clear",qty:1,checked:0}] },
+  { id:"OB-005", barcode:"BS11U33664097", customer:"ลูกค้า E", carrier:"Instant", status:"pending",
+    items:[{sku:"PEP-001",name:"Peptide",qty:3,checked:0},{sku:"POST-001",name:"Post Acne",qty:1,checked:0}] },
+  { id:"OB-006", barcode:"BS11U33663929", customer:"ลูกค้า F", carrier:"SHP Food", status:"pending",
+    items:[{sku:"ASTA-001",name:"Asta",qty:1,checked:0},{sku:"FEMI-001",name:"FemiProbiotics",qty:2,checked:0},{sku:"DAY-001",name:"Day",qty:1,checked:0},{sku:"SOS-001",name:"SOS",qty:1,checked:0}] },
+  { id:"OB-007", barcode:"BS11U33662550", customer:"ลูกค้า G", carrier:"Instant", status:"pending",
+    items:[{sku:"ACNE-001",name:"Acne Clear",qty:2,checked:0},{sku:"PEP-001",name:"Peptide",qty:1,checked:0}] },
+  { id:"OB-008", barcode:"BS11U33664228", customer:"ลูกค้า H", carrier:"SHP Food", status:"pending",
+    items:[{sku:"POST-001",name:"Post Acne",qty:3,checked:0},{sku:"ASTA-001",name:"Asta",qty:2,checked:0},{sku:"FEMI-001",name:"FemiProbiotics",qty:1,checked:0}] },
+  { id:"OB-009", barcode:"BS11U33658696", customer:"ลูกค้า I", carrier:"Instant", status:"pending",
+    items:[{sku:"DAY-001",name:"Day",qty:1,checked:0},{sku:"SOS-001",name:"SOS",qty:2,checked:0},{sku:"PEP-001",name:"Peptide",qty:1,checked:0}] },
+  { id:"OB-010", barcode:"BS11U33664052", customer:"ลูกค้า J", carrier:"Walk-in", status:"pending",
+    items:[{sku:"ACNE-001",name:"Acne Clear",qty:1,checked:0},{sku:"POST-001",name:"Post Acne",qty:1,checked:0},{sku:"FEMI-001",name:"FemiProbiotics",qty:1,checked:0},{sku:"ASTA-001",name:"Asta",qty:1,checked:0}] },
+];
+
+const PRODUCTS = [
+  { sku:"ASTA-001", name:"Luminari Astaxanthin", code:"Asta01", price:1000, stock:1000, reserved:0, preorder:0, emoji:"💊" },
+  { sku:"DAY-001",  name:"Day",                  code:"Day01",  price:1000, stock:1000, reserved:0, preorder:0, emoji:"🌤️" },
+  { sku:"ACNE-001", name:"Acne Clear",            code:"Acne01", price:1000, stock:1000, reserved:0, preorder:0, emoji:"✨" },
+  { sku:"FEMI-001", name:"FemiProbiotics",         code:"Femi01", price:1000, stock:1000, reserved:0, preorder:0, emoji:"🌸" },
+  { sku:"PEP-001",  name:"Peptide",               code:"Pep01",  price:1000, stock:1000, reserved:0, preorder:0, emoji:"🧬" },
+  { sku:"SOS-001",  name:"SOS",                   code:"SOS01",  price:1000, stock:1000, reserved:0, preorder:0, emoji:"🆘" },
+  { sku:"POST-001", name:"Post Acne",             code:"Post01", price:1000, stock:1000, reserved:0, preorder:0, emoji:"🌿" },
+];
+
+// ════════════════════════════════════════════
+// CLOCK
+// ════════════════════════════════════════════
+function updateClock() {
+  const now = new Date();
+  const d = now.toLocaleDateString("th-TH",{day:"2-digit",month:"2-digit",year:"numeric"});
+  const t = now.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  document.getElementById("dtDate").textContent = d;
+  document.getElementById("dtTime").textContent = t;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ════════════════════════════════════════════
+// PAGE NAVIGATION
+// ════════════════════════════════════════════
+function showPage(name, btn) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+  document.getElementById("page-" + name).classList.add("active");
+  if(btn) btn.classList.add("active");
+  if(name==="products") renderProducts();
+}
+
+// ════════════════════════════════════════════
+// ORDER LIST
+// ════════════════════════════════════════════
+let currentFilter = "all";
+let currentOrderId = null;
+
+function renderOrderList() {
+  const search = (document.getElementById("searchInput").value||"").toLowerCase();
+  const list = document.getElementById("orderList");
+  list.innerHTML = "";
+
+  const filtered = ORDERS.filter(o => {
+    const mf = currentFilter==="all" || o.status===currentFilter;
+    const ms = o.id.toLowerCase().includes(search) || o.customer.toLowerCase().includes(search);
+    return mf && ms;
+  });
+
+  if(!filtered.length) {
+    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px;">ไม่พบออเดอร์</div>`;
+    return;
+  }
+  filtered.forEach(o => {
+    const total   = o.items.reduce((s,i)=>s+i.qty,0);
+    const checked = o.items.reduce((s,i)=>s+i.checked,0);
+    const cc = o.carrier==="Instant"?"ct-instant":o.carrier==="SHP Food"?"ct-shp":"ct-walkin";
+    const dot = o.status==="done"?"done":o.status==="packing"?"packing":"";
+    const card = document.createElement("div");
+    card.className=`order-card${o.status==="done"?" done":""}${currentOrderId===o.id?" active":""}`;
+    card.innerHTML=`
+      <div class="oc-top"><span class="oc-id">${o.id}</span><span class="oc-dot ${dot}"></span></div>
+      <div class="oc-customer">${o.customer}</div>
+      <div class="oc-meta">
+        <span class="carrier-tag ${cc}">${o.carrier}</span>
+        <span class="oc-count">${checked}/${total} ชิ้น</span>
+      </div>`;
+    card.onclick = () => openOrder(o.id);
+    list.appendChild(card);
+  });
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".ftab").forEach(t=>t.classList.remove("active"));
+  btn.classList.add("active");
+  renderOrderList();
+}
+function filterOrders() { renderOrderList(); }
+
+// ════════════════════════════════════════════
+// OPEN ORDER
+// ════════════════════════════════════════════
+function openOrder(id) {
+  currentOrderId = id;
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  if(o.status==="pending") o.status="packing";
+
+  document.getElementById("emptyState").style.display="none";
+  document.getElementById("orderDetail").style.display="flex";
+
+  document.getElementById("dhId").textContent = o.id;
+  document.getElementById("dhCustomer").textContent = o.customer;
+  const cc = o.carrier==="Instant"?"ct-instant":o.carrier==="SHP Food"?"ct-shp":"ct-walkin";
+  document.getElementById("dhCarrier").innerHTML = `<span class="carrier-tag ${cc}" style="font-size:13px;padding:5px 14px">${o.carrier}</span>`;
+
+  updateProgress(o);
+  renderItems(o);
+  renderFooter(o);
+  renderOrderList();
+  setTimeout(()=>document.getElementById("scanInput").focus(),80);
+}
+
+function updateProgress(o) {
+  const total   = o.items.reduce((s,i)=>s+i.qty,0);
+  const checked = o.items.reduce((s,i)=>s+i.checked,0);
+  const pct = total ? Math.round(checked/total*100) : 0;
+  document.getElementById("progressBar").style.width = pct+"%";
+  document.getElementById("progressCount").textContent = `${checked} / ${total} ชิ้น`;
+  document.getElementById("progressLabel").textContent = pct===100 ? "✅ แพ็คครบแล้ว!" : "เช็คสินค้า";
+}
+
+function renderItems(o) {
+  const list = document.getElementById("itemList");
+  list.innerHTML = "";
+  if(o.status==="done") {
+    list.innerHTML += `<div class="complete-banner">✅ แพ็คสินค้าครบแล้ว — พร้อมส่งมอบ</div>`;
+  }
+  const sec = document.createElement("div");
+  sec.className = "section-label"; sec.textContent = "รายการสินค้า";
+  list.appendChild(sec);
+
+  o.items.forEach((item,idx)=>{
+    const done = item.checked >= item.qty;
+    const row = document.createElement("div");
+    row.className = `item-row${done?" checked":""}`;
+    row.innerHTML = `
+      <div class="item-check ${done?"checked":""}" onclick="toggleItem(${idx})"></div>
+      <div class="item-info">
+        <div class="item-name">${item.name}</div>
+        <div class="item-sku">${item.sku}</div>
+      </div>
+      <div class="item-qty-wrap">
+        <div class="item-qty ${done?"checked":""}">${item.checked}/${item.qty}</div>
+        <div class="item-unit">ชิ้น</div>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function renderFooter(o) {
+  const footer = document.getElementById("detailFooter");
+  const total   = o.items.reduce((s,i)=>s+i.qty,0);
+  const checked = o.items.reduce((s,i)=>s+i.checked,0);
+  if(o.status==="done") {
+    footer.innerHTML = `<button class="btn btn-ghost" onclick="reopenOrder()">↩ แก้ไข</button><div style="flex:1;text-align:center;font-size:14px;color:var(--success);font-weight:700;">✅ เสร็จสิ้น</div>`;
+  } else if(checked>=total) {
+    footer.innerHTML = `<button class="btn btn-ghost" onclick="clearAll()">ล้างทั้งหมด</button><button class="btn btn-success" onclick="completeOrder()">✅ เสร็จสิ้น</button>`;
+  } else {
+    footer.innerHTML = `<button class="btn btn-ghost" onclick="clearAll()">ล้างทั้งหมด</button><button class="btn btn-primary" disabled>เสร็จสิ้น</button>`;
+  }
+}
+
+// ════════════════════════════════════════════
+// SCAN
+// ════════════════════════════════════════════
+function scanItem() {
+  const input = document.getElementById("scanInput");
+  const val = input.value.trim();
+  if(!val) return;
+  const vU = val.toUpperCase();
+
+  // Barcode พัสดุ → เปิด Order
+  if(BARCODE_MAP[val]||BARCODE_MAP[vU]) {
+    const oid = BARCODE_MAP[val]||BARCODE_MAP[vU];
+    const o = ORDERS.find(x=>x.id===oid);
+    if(o) { input.value=""; openOrder(oid); showToast(`📦 เปิดออเดอร์ ${oid} — ${o.customer}`,"info"); return; }
+  }
+
+  const o = ORDERS.find(x=>x.id===currentOrderId);
+  if(!o) { showToast("ยิง Barcode พัสดุก่อนเพื่อเปิดออเดอร์","error"); input.value=""; return; }
+  if(o.status==="done") { showToast("ออเดอร์นี้แพ็คเสร็จแล้ว","info"); input.value=""; return; }
+
+  const item = o.items.find(i=>i.sku.toUpperCase()===vU||i.name.toUpperCase().includes(vU));
+  if(!item) {
+    showToast("ไม่พบสินค้า: "+val,"error");
+    input.style.borderColor="var(--red)";
+    setTimeout(()=>input.style.borderColor="var(--accent)",600);
+  } else if(item.checked>=item.qty) {
+    showToast(`${item.name} — ครบแล้ว (${item.qty} ชิ้น)`,"info");
+  } else {
+    item.checked++;
+    showToast(`✓ ${item.name} (${item.checked}/${item.qty})`,"success");
+    updateProgress(o); renderItems(o); renderFooter(o); renderOrderList();
+  }
+  input.value=""; input.focus();
+}
+
+function toggleItem(idx) {
+  const o = ORDERS.find(x=>x.id===currentOrderId);
+  if(!o||o.status==="done") return;
+  const item = o.items[idx];
+  item.checked = item.checked>=item.qty ? 0 : item.qty;
+  updateProgress(o); renderItems(o); renderFooter(o); renderOrderList();
+}
+function clearAll() {
+  const o = ORDERS.find(x=>x.id===currentOrderId);
+  if(!o) return;
+  o.items.forEach(i=>i.checked=0);
+  updateProgress(o); renderItems(o); renderFooter(o); renderOrderList();
+}
+function completeOrder() {
+  const o = ORDERS.find(x=>x.id===currentOrderId);
+  if(!o) return;
+  o.status="done";
+  showToast(`✅ ${o.id} — แพ็คเสร็จแล้ว!`,"success");
+  renderItems(o); renderFooter(o); renderOrderList();
+}
+function reopenOrder() {
+  const o = ORDERS.find(x=>x.id===currentOrderId);
+  if(!o) return;
+  o.status="packing";
+  renderItems(o); renderFooter(o); renderOrderList();
+}
+
+// ════════════════════════════════════════════
+// PRODUCTS PAGE
+// ════════════════════════════════════════════
+function renderProducts() {
+  const tbody = document.getElementById("productTbody");
+  tbody.innerHTML = "";
+  document.getElementById("productCount").textContent = PRODUCTS.length;
+  PRODUCTS.forEach(p => {
+    const remaining = p.stock - p.reserved;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="checkbox" class="cb"></td>
+      <td><div class="product-img">${p.emoji}</div></td>
+      <td><div class="product-name-cell"><div class="psku">${p.code}</div></div></td>
+      <td><div class="product-name-cell"><div class="pname">${p.name}</div><div class="psku">${p.sku}</div></div></td>
+      <td><span class="num-cell">${p.price.toLocaleString()}</span></td>
+      <td><span class="num-cell">${p.stock.toLocaleString()}</span></td>
+      <td><span class="num-cell">${p.reserved}</span></td>
+      <td><span class="num-cell">${p.preorder}</span></td>
+      <td><span class="num-cell col-highlight">${remaining.toLocaleString()}</span></td>
+      <td>
+        <div class="action-cell">
+          <button class="btn-search-icon" title="ค้นหา">🔍</button>
+          <button class="btn-order">สั่งก์สั่งซื้อ</button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function setPTab(type, btn) {
+  document.querySelectorAll(".ptab").forEach(t=>t.classList.remove("active"));
+  btn.classList.add("active");
+  renderProducts();
+}
+
+// ════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════
+function showToast(msg, type="info") {
+  const wrap = document.getElementById("toastWrap");
+  const t = document.createElement("div");
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(()=>t.remove(), 2600);
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+renderOrderList();
+</script>
+</body>
+</html>
